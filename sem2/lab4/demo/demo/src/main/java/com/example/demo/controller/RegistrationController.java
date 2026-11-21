@@ -54,7 +54,7 @@ public class RegistrationController {
         try {
             result = patientRegistrationService.savePatient(form);
         } catch (DataIntegrityViolationException exception) {
-            String constraintName = findConstraintName(exception);
+            String constraintName = patientRegistrationService.findConstraintName(exception);
 
             if ("users_login_key".equals(constraintName)) {
                 result = PatientRegistrationResult.LOGIN_TAKEN;
@@ -102,17 +102,5 @@ public class RegistrationController {
 
     }
 
-    private String findConstraintName(Throwable exception) {
-        Throwable cause = exception;
 
-        while (cause != null) {
-            if (cause instanceof ConstraintViolationException violation) {
-                return violation.getConstraintName();
-            }
-
-            cause = cause.getCause();
-        }
-
-        return null;
-    }
 }

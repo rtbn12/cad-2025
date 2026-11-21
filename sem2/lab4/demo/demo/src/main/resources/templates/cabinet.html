@@ -131,6 +131,10 @@
             .actions button { width: 100%; }
             .appointment-link { width: 100%; }
         }
+        .actions.registrar-actions { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+        .registrar-actions > * { grid-column:span 2; display:flex; align-items:center; justify-content:center; margin:0; width:100%; min-height:48px; box-sizing:border-box; text-align:center; line-height:1.5; }
+        .registrar-actions > :nth-child(4), .registrar-actions > :nth-child(5) { grid-column:span 3; }
+        @media(max-width:560px) { .actions.registrar-actions { grid-template-columns:1fr; } .registrar-actions > *, .registrar-actions > :nth-child(4), .registrar-actions > :nth-child(5) { grid-column:1; } }
     </style>
 </head>
 <body>
@@ -174,7 +178,8 @@
             </div>
         </div>
 
-        <div class="actions">
+        <div class="actions" th:classappend="${cabinet.role.name() == 'REGISTRAR'} ? 'registrar-actions'">
+            <a class="profile-edit-link" th:if="${cabinet.role.name() == 'REGISTRAR'}" th:href="@{/regPatientRegistration}">Зарегистрировать нового пациента</a>
             <a class="profile-edit-link" th:if="${cabinet.role.name() == 'REGISTRAR'}" th:href="@{/regStartSearchPatient}">Найти пациента</a>
             <a class="profile-edit-link" th:if="${cabinet.role.name() == 'REGISTRAR'}" th:href="@{/regStartSearchPatient}">Создать посещение</a>
             <a class="appointment-link" th:if="${cabinet.role.name() == 'REGISTRAR'}" th:href="@{/regSelectSpeciality}">Найти врача <span aria-hidden="true">↗</span></a>

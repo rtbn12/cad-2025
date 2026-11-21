@@ -6,6 +6,7 @@ import com.example.demo.entity.User;
 import com.example.demo.entity.UserRole;
 import com.example.demo.repository.PatientRepository;
 import com.example.demo.repository.UserRepository;
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -79,5 +80,19 @@ public class PatientRegistrationService {
 
         }
 
+    }
+
+    public String findConstraintName(Throwable exception) {
+        Throwable cause = exception;
+
+        while (cause != null) {
+            if (cause instanceof ConstraintViolationException violation) {
+                return violation.getConstraintName();
+            }
+
+            cause = cause.getCause();
+        }
+
+        return null;
     }
 }

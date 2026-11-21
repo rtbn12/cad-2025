@@ -1,7 +1,10 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.*;
+import com.example.demo.service.PatientRegistrationResult;
+import com.example.demo.service.PatientRegistrationService;
 import com.example.demo.service.SearchRegistrarService;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -22,9 +25,13 @@ import java.util.List;
 public class RegistrarController {
 
     private final SearchRegistrarService searchRegistrarService;
+    private final PatientRegistrationService patientRegistrationService;
 
-    public RegistrarController(SearchRegistrarService searchRegistrarService) {
+    public RegistrarController(SearchRegistrarService searchRegistrarService,
+                               PatientRegistrationService patientRegistrationService) {
+
         this.searchRegistrarService = searchRegistrarService;
+        this.patientRegistrationService = patientRegistrationService;
     }
 
     @GetMapping("/regSelectSpeciality")
@@ -122,9 +129,95 @@ public class RegistrarController {
     @GetMapping("/regGetPatientResult")
     public String getStartSearchPatientResult(@RequestParam("patientUserId") Long patientUserId,
                                               Authentication authentication, Model model){
+        searchRegistrarService.baseCheck(authentication.getName());
         SearchPatientMiniCabinetView patientCabinetView = searchRegistrarService.getPatientCabinetView(
                 authentication.getName(), patientUserId);
         model.addAttribute("patientCabinetView", patientCabinetView);
         return "regGetPatientResultView";
+    }
+
+    @GetMapping("/regPatientRegistration")
+    public String goRegistrarForm(Authentication authentication, Model model){
+        searchRegistrarService.baseCheck(authentication.getName());
+        model.addAttribute("registrationForm", new PatientRegistrationFormDto());
+
+        return "registrarFormRegistration";
+    }
+
+    @PostMapping("/getRegPatientRegistrationResult")
+    public String registrationTrueResult( Authentication authentication, @Valid @ModelAttribute("registrationForm")
+                                         PatientRegistrationFormDto form,  BindingResult bindingResult)
+    {
+        searchRegistrarService.baseCheck(authentication.getName());
+        if (bindingResult.hasErrors()) {
+            return "registrarFormRegistration";
+        }
+
+        if (!form.getPassword().equals(form.getPasswordConfirmation())) {
+            bindingResult.rejectValue(
+                    "passwordConfirmation",
+                    "password.mismatch",
+                    "Пароли не совпадают"
+            );
+            return "registrarFormRegistration";
+        }
+
+        PatientRegistrationResult result;
+
+        try {
+            result = patientRegistrationService.savePatient(form);
+        } catch (DataIntegrityViolationException exception) {
+            String constraintName = patientRegistrationService.findConstraintName(exception);
+
+            if ("users_login_key".equals(constraintName)) {
+                result = PatientRegistrationResult.LOGIN_TAKEN;
+            } else if ("patients_oms_number_key".equals(constraintName)) {
+                result = PatientRegistrationResult.OMS_TAKEN;
+            }else if ("patients_phone_key".equals(constraintName)) {
+                result = PatientRegistrationResult.PHONE_TAKEN;}
+            else {
+                throw exception;
+            }
+        }
+
+        if (result.equals(PatientRegistrationResult.SUCCESS)){
+
+            return "redirect:/resultRegPatientRegistration";
+
+        } else if (result.equals(PatientRegistrationResult.LOGIN_TAKEN)) {
+
+            bindingResult.rejectValue(
+                    "login",
+                    "login.taken",
+                    "Этот логин уже используется"
+            );
+            return "registrarFormRegistration";
+
+        }else if (result.equals(PatientRegistrationResult.PHONE_TAKEN)) {
+
+            bindingResult.rejectValue(
+                    "phone",
+                    "phone.taken",
+                    "Этот номер телефона уже используется"
+            );
+            return "registrarFormRegistration";
+
+        } else{
+
+            bindingResult.rejectValue(
+                    "omsNumber",
+                    "omsNumber.taken",
+                    "Этот номер ОМС уже используется"
+            );
+            return "registrarFormRegistration";
+        }
+
+    }
+
+    @GetMapping("/resultRegPatientRegistration")
+    public String getResultRegPatientRegistrationForm(Authentication authentication){
+        searchRegistrarService.baseCheck(authentication.getName());
+
+        return "resultRegPatientRegistrationForm";
     }
 }
