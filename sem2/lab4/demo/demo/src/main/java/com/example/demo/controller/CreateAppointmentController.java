@@ -45,19 +45,23 @@ public class CreateAppointmentController {
     }
 
     @GetMapping("/setSpeciality")
-    public String getSpecialities (Model model){
+    public String getSpecialities (@RequestParam(value = "patientId", required = false) Long patientId,
+                                   Model model){
 
         List<SpecialityView> specialityViews = specialityService.getSpecialitiesList();
         model.addAttribute("listDto", specialityViews);
+        model.addAttribute("patientId", patientId);
 
         return "selectSpeciality";
     }
 
     @GetMapping("/setDoctor")
-    public String getDoctors (@RequestParam("specialityId") Long specialityId, Model model){
+    public String getDoctors (@RequestParam(value = "patientId", required = false) Long patientId,
+                              @RequestParam("specialityId") Long specialityId, Model model){
 
         DoctorSelectionView doctorsSelectionViews = doctorsService.getDoctorSelectViews(specialityId);
         model.addAttribute("doctorsViews",doctorsSelectionViews);
+        model.addAttribute("patientId", patientId);
 
         return "selectDoctor";
 
@@ -65,16 +69,19 @@ public class CreateAppointmentController {
     }
 
     @GetMapping("/setDate")
-    public String getDats(@RequestParam("selectDoctorId") Long selectDoctorId, Model model){
+    public String getDats(@RequestParam(value = "patientId", required = false) Long patientId,
+                          @RequestParam("selectDoctorId") Long selectDoctorId, Model model){
 
         DateSelectView dateSelectView = dateSlotService.getDataSelectView(selectDoctorId, 0);
         model.addAttribute("dateView", dateSelectView);
+        model.addAttribute("patientId", patientId);
 
         return "selectDate";
     }
 
     @GetMapping("/setTime")
-    public String getTimes(@RequestParam("selectDoctorId") Long selectDoctorId,
+    public String getTimes(@RequestParam(value = "patientId", required = false) Long patientId,
+                           @RequestParam("selectDoctorId") Long selectDoctorId,
                            @RequestParam("selectDate") String dateValue,
                            Model model){
 
@@ -90,17 +97,20 @@ public class CreateAppointmentController {
 
         TimeSelectView timeSelectView = timeSlotService.getTimeSelectView(selectDoctorId, selectDate, 0);
         model.addAttribute("timeView", timeSelectView);
+        model.addAttribute("patientId", patientId);
 
         return "selectTime";
     }
 
-    @PreAuthorize("hasRole('PATIENT')")
+
     @GetMapping("/confirmSlot")
     public String getPreviewSlot(@RequestParam("currentSlotId") Long currentSlotId,
+                                 @RequestParam("patientId") Optional<Long> patientId,
                                  Authentication authentication,Model model){
 
         model.addAttribute("appointmentPreview",
-                slotPreviewService.getAppointmentPreviewView(currentSlotId, authentication.getName()));
+                slotPreviewService.getAppointmentPreviewView(currentSlotId, patientId, authentication.getName()));
+        model.addAttribute("patientId", patientId.orElse(null));
 
         return "previewSlot";
     }

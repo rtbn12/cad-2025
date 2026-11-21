@@ -2,6 +2,15 @@
 (() => {
     const key = 'booking.lastSpecialityId';
     try {
+        const patientContext = document.querySelector('[data-booking-patient]');
+        if (patientContext) {
+            const patientId = patientContext.dataset.bookingPatient;
+            if (/^[1-9]\d*$/.test(patientId || '')) {
+                sessionStorage.setItem('booking.patientId', patientId);
+            } else {
+                sessionStorage.removeItem('booking.patientId');
+            }
+        }
         const context = document.querySelector('[data-booking-speciality]');
         if (context && /^[1-9]\d*$/.test(context.dataset.bookingSpeciality)) {
             sessionStorage.setItem(key, context.dataset.bookingSpeciality);
@@ -52,6 +61,15 @@
                 target.searchParams.set('specialityId', specialityId);
                 back.href = target.href;
                 label.textContent = 'К выбору врача';
+            }
+        }
+        if (error?.dataset.errorPath?.startsWith('/cabinet/createAppointment/')) {
+            const patientId = sessionStorage.getItem('booking.patientId');
+            const back = document.getElementById('error-back');
+            if (back && /^[1-9]\d*$/.test(patientId || '')) {
+                const target = new URL(back.href);
+                target.searchParams.set('patientId', patientId);
+                back.href = target.href;
             }
         }
     } catch {

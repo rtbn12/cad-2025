@@ -25,15 +25,14 @@ public class AppointmentService {
     private final DoctorRepository doctorRepository;
     private final SlotRepository slotRepository;
     private final TimeSlotService timeSlotService;
-    private final CreateAppointmentService createAppointmentService;
+
 
     public AppointmentService(AppointmentRepository appointmentRepository,
                               UserRepository userRepository,
                               PatientRepository patientRepository,
                               DoctorRepository doctorRepository,
                               SlotRepository slotRepository,
-                              TimeSlotService timeSlotService,
-                              CreateAppointmentService createAppointmentService) {
+                              TimeSlotService timeSlotService) {
 
         this.appointmentRepository = appointmentRepository;
         this.userRepository = userRepository;
@@ -41,7 +40,6 @@ public class AppointmentService {
         this.doctorRepository = doctorRepository;
         this.slotRepository = slotRepository;
         this.timeSlotService = timeSlotService;
-        this.createAppointmentService = createAppointmentService;
     }
 
     @Transactional(readOnly = true)
@@ -437,10 +435,12 @@ public class AppointmentService {
 
     }
 
-//    @Transactional(readOnly = true)
-//    public List<AppointmentMiniView> getPatientAppointments(String currentUserLogin, Long patientId){
-//
-//
-//    }
+    @Transactional
+    public int completeExpiredAppointments() {
+        return appointmentRepository.completeExpiredAppointments(AppointmentStatus.COMPLETED,
+                AppointmentStatus.CREATED,
+                LocalDateTime.now()
+        );
+    }
 
 }

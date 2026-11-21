@@ -19,6 +19,7 @@
         <a class="cabinet-link" th:href="@{/}"><span aria-hidden="true">←</span> Личный кабинет</a>
     </div>
 </header>
+<div hidden th:attr="data-booking-patient=${patientId}"></div>
 <main class="directory-layout">
     <aside class="journey" aria-label="Этапы записи на приём">
         <p class="eyebrow">Запись на приём</p>
@@ -41,7 +42,7 @@
             <div class="panel-heading"><h2 id="specialities-title">Медицинские специальности</h2><span class="count-badge" th:text="${#lists.size(listDto)}" aria-label="Количество специальностей">0</span></div>
             <ul class="speciality-grid" th:unless="${#lists.isEmpty(listDto)}">
                 <li class="speciality-card" th:each="speciality, item : ${listDto}">
-                    <a class="speciality-card-link" th:href="@{/cabinet/createAppointment/setDoctor(specialityId=${speciality.id})}">
+                    <a class="speciality-card-link" th:href="@{/cabinet/createAppointment/setDoctor(specialityId=${speciality.id},patientId=${patientId})}">
                     <div class="card-topline"><span class="medical-mark" aria-hidden="true">+</span><span class="card-index" aria-hidden="true" th:text="${item.count < 10 ? '0' + item.count : item.count}">01</span></div>
                     <h3 th:text="${speciality.specialityName}">Название специальности</h3>
                     <p>Медицинское направление</p>
@@ -59,5 +60,6 @@
         <div class="directory-footer"><span>Электронная регистратура</span><span>Ваше здоровье — в центре внимания</span></div>
     </section>
 </main>
+<script th:src="@{/scripts/BookingNavigation.js}" defer></script>
 </body>
 </html>
