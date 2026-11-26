@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пациент зарегистрирован · Электронная регистратура</title>
+    <link rel="icon" th:href="@{/images/icon.ico}">
+    <link rel="stylesheet" th:href="@{/styles/RegistrationStyle.css}">
+    <link rel="stylesheet" th:href="@{/styles/SpecialityStyle.css}">
+    <link rel="stylesheet" th:href="@{/styles/AppointmentSuccessStyle.css}">
+</head>
+<body class="success-page">
+<header class="directory-header">
+    <div class="directory-header-inner">
+        <a class="directory-brand" th:href="@{/}">
+            <img th:src="@{/images/icon.ico}" width="38" height="38" alt="">
+            <span>Электронная регистратура<small>Рабочее место регистратора</small></span>
+        </a>
+        <span class="header-caption">Всё получилось</span>
+    </div>
+</header>
+<main class="success-layout">
+    <section class="success-card" aria-labelledby="success-title">
+        <div class="success-illustration" aria-hidden="true">
+            <div class="success-orbit"><div class="success-check">✓</div></div>
+            <div class="success-route"><span>01</span><i></i><span>02</span><i></i><span>03</span><i></i><span class="route-finish">✓</span></div>
+            <p>НОВЫЙ ПАЦИЕНТ · НОВЫЕ ВОЗМОЖНОСТИ</p>
+        </div>
+        <div class="success-content">
+            <p class="eyebrow">Аккаунт создан</p>
+            <h1 id="success-title">Готово.<br><span>Пациент<br>зарегистрирован.</span></h1>
+            <p class="success-description">Данные пациента сохранены. Его аккаунт готов к работе — теперь можно найти пациента по ОМС или телефону.</p>
+            <div class="success-note"><span aria-hidden="true">+</span><p>Сообщите пациенту логин и пароль для входа.<br>Вы продолжаете работу как сотрудник регистратуры.</p></div>
+            <a class="cabinet-button" th:href="@{/}">В личный кабинет <span aria-hidden="true">→</span></a>
+            <p class="success-footnote">Создание аккаунта не записывает пациента на приём.</p>
+        </div>
+    </section>
+    <div class="directory-footer"><span>Электронная регистратура</span><span>Ваше здоровье — в центре внимания</span></div>
+</main>
+</body>
+</html>
