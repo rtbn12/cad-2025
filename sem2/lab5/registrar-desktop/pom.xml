@@ -19,6 +19,12 @@
             <artifactId>javafx-controls</artifactId>
             <version>26.0.2</version>
         </dependency>
+
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>3.1.4</version>
+        </dependency>
     </dependencies>
 
     <build>

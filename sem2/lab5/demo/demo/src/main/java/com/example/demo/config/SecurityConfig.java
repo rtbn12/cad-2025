@@ -25,7 +25,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(access ->
                 access
                         .requestMatchers("/registration", "/registrationResult",
-                                "/login", "/styles/LoginStyle.css",
+                                "/login","/api/csrf", "/styles/LoginStyle.css",
                                 "/styles/RegistrationStyle.css", "/images/icon.ico")
                         .permitAll()
                         .anyRequest()
