@@ -61,6 +61,23 @@ public class RegistrarApiClient {
                 });
     }
 
+    public CompletableFuture<PatientProfile> searchPatientByOms(String oms){
+
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:6767/api/registrar/patients/search?oms="
+                        + encodeFormValue(oms)))
+                .GET()
+                .build();
+
+        return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(response -> {
+                    if (response.statusCode() != 200) {
+                        throw new IllegalStateException("Сервер вернул HTTP " + response.statusCode());
+                    }
+
+                    return jsonMapper.readValue(response.body(), PatientProfile.class);
+                });
+    }
+
     private static String encodeFormValue(String value) {
         return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }

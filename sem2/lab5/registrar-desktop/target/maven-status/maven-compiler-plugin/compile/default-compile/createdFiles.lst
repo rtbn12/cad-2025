@@ -1,3 +1,5 @@
 org\example\CsrfResponse.class
+org\example\PatientProfile.class
 org\example\RegistrarProfile.class
+org\example\AppointmentDTO.class
 org\example\RegistrarApiClient.class

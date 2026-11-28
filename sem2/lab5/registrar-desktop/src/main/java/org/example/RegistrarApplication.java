@@ -98,8 +98,10 @@ public class RegistrarApplication extends Application {
                                     return;
                                 }
 
-                                firstScene.setRoot(createWorkspace(profile));
+                                firstScene.setRoot(createWorkspace(profile, registrarApiClient));
                                 stage.setTitle("Рабочее место регистратора");
+
+
                             });
                         });
                     });
@@ -111,7 +113,7 @@ public class RegistrarApplication extends Application {
 
     }
 
-    private VBox createWorkspace(RegistrarProfile profile) {
+    private VBox createWorkspace(RegistrarProfile profile, RegistrarApiClient registrarApiClient) {
         Label title = new Label("Рабочее место регистратора");
         Label name = new Label(profile.lastName() + " " + profile.firstName());
         Label account = new Label("Логин: " + profile.login());
@@ -121,7 +123,37 @@ public class RegistrarApplication extends Application {
 
         Button searchButton = new Button("Найти пациента по ОМС");
 
-        return new VBox(12, title, name, account, omsField, searchButton);
+        TextField resultRequest = new TextField();
+        resultRequest.setPromptText("Ожидание поиска");
+
+        resultRequest.setEditable(false);
+
+        searchButton.setOnAction(event -> {
+            String oms = omsField.getText().strip();
+
+            if (oms.isEmpty()) {
+                resultRequest.setText("Введите номер полиса ОМС");
+                return;
+            }
+
+            if(!oms.matches("[0-9]{16}")){
+                resultRequest.setText("Номер полиса ОМС должен состоять из 16 цифр!");
+                return;
+            }
+            registrarApiClient.searchPatientByOms(oms).whenComplete((patient, error) -> {
+                Platform.runLater(() -> {
+                    if (error != null) {
+                        resultRequest.setText("Не удалось открыть профиль регистратора");
+                        return;
+                    }
+
+                    resultRequest.setText("Name: " + patient.patientFirstName());
+                });
+            });
+        });
+
+
+        return new VBox(12, title, name, account, omsField, searchButton, resultRequest);
     }
 
     static void main(String[] args) {
