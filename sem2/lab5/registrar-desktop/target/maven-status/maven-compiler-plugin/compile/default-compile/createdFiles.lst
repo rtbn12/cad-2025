@@ -1,5 +1,10 @@
 org\example\CsrfResponse.class
 org\example\PatientProfile.class
+org\example\DesktopUi.class
+org\example\RegistrarApiClient$RequestFailure.class
 org\example\RegistrarProfile.class
+org\example\RegistrarApplication$SignInRejectedException.class
 org\example\AppointmentDTO.class
+org\example\PatientWindow.class
 org\example\RegistrarApiClient.class
+org\example\DesktopUi$Feedback.class

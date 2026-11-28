@@ -7,30 +7,28 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import tools.jackson.databind.json.JsonMapper;
 
 public class RegistrarApiClient {
 
     private final HttpClient httpClient;
     private final JsonMapper jsonMapper = JsonMapper.builder().build();
+    private final URI serverUri;
 
-    public RegistrarApiClient(HttpClient httpClient) {
+    public RegistrarApiClient(HttpClient httpClient, URI serverUri) {
         this.httpClient = httpClient;
+        this.serverUri = serverUri;
     }
 
+
+
     public CompletableFuture<CsrfResponse> fetchCsrf() {
-        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:6767/api/csrf"))
+        HttpRequest request = HttpRequest.newBuilder(serverUri.resolve("/api/csrf"))
                 .GET()
                 .build();
 
-        return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(response -> {
-                    if (response.statusCode() != 200) {
-                        throw new IllegalStateException("Сервер вернул HTTP " + response.statusCode());
-                    }
-
-                    return jsonMapper.readValue(response.body(), CsrfResponse.class);
-                });
+        return readJson(request, CsrfResponse.class);
     }
 
     public CompletableFuture<HttpResponse<String>> goLogin(String login, String password, CsrfResponse csrf) {
@@ -38,7 +36,7 @@ public class RegistrarApiClient {
                 + "&password=" + encodeFormValue(password)
                 + "&" + encodeFormValue(csrf.parameterName()) + "=" + encodeFormValue(csrf.token());
 
-        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:6767/login"))
+        HttpRequest request = HttpRequest.newBuilder(serverUri.resolve("/login"))
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .POST(HttpRequest.BodyPublishers.ofString(formBody))
                 .build();
@@ -47,35 +45,49 @@ public class RegistrarApiClient {
     }
 
     public CompletableFuture<RegistrarProfile> fetchProfile() {
-        HttpRequest request = HttpRequest.newBuilder(
-                        URI.create("http://localhost:6767/api/registrar/me"))
+        HttpRequest request = HttpRequest.newBuilder(serverUri.resolve("/api/registrar/me"))
                 .GET()
                 .build();
 
+        return readJson(request, RegistrarProfile.class);
+    }
+
+    public CompletableFuture<PatientProfile> searchPatientByOms(String oms) {
+        HttpRequest request = HttpRequest.newBuilder(serverUri.resolve("/api/registrar/patients/search?oms=" +
+                        encodeFormValue(oms)))
+                .GET()
+                .build();
+
+        return readJson(request, PatientProfile.class);
+    }
+
+    private <T> CompletableFuture<T> readJson(HttpRequest request, Class<T> type) {
         return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
                     if (response.statusCode() != 200) {
-                        throw new IllegalStateException("Профиль: HTTP " + response.statusCode());
+                        throw new RequestFailure(response.statusCode());
                     }
-                    return jsonMapper.readValue(response.body(), RegistrarProfile.class);
+
+                    return jsonMapper.readValue(response.body(), type);
                 });
     }
 
-    public CompletableFuture<PatientProfile> searchPatientByOms(String oms){
+    static Throwable requestCause(Throwable error) {
+        return error instanceof CompletionException && error.getCause() != null ? error.getCause() : error;
+    }
 
-        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:6767/api/registrar/patients/search?oms="
-                        + encodeFormValue(oms)))
-                .GET()
-                .build();
+    static final class RequestFailure extends IllegalStateException {
 
-        return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(response -> {
-                    if (response.statusCode() != 200) {
-                        throw new IllegalStateException("Сервер вернул HTTP " + response.statusCode());
-                    }
+        private final int statusCode;
 
-                    return jsonMapper.readValue(response.body(), PatientProfile.class);
-                });
+        RequestFailure(int statusCode) {
+            super("Сервер вернул HTTP " + statusCode);
+            this.statusCode = statusCode;
+        }
+
+        int statusCode() {
+            return statusCode;
+        }
     }
 
     private static String encodeFormValue(String value) {

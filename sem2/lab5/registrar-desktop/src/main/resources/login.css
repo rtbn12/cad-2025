@@ -1,54 +1,573 @@
 .root {
-    -fx-background-color: #eef2f5;
     -fx-font-family: "Segoe UI";
     -fx-font-size: 14px;
-    -fx-padding: 32px;
-    -fx-spacing: 22px;
-    -fx-alignment: center-left;
+    -ink: #263b50;
+    -muted: #506880;
+    -heading: #1a4f76;
+    -blue: #2a6b9c;
+    -line: #d2dfe9;
+    -fx-focus-color: #2a6b9c;
+    -fx-faint-focus-color: rgba(42, 107, 156, 0.16);
+}
+
+.page {
+    -fx-background-color: linear-gradient(to bottom right, #f9fbfd, #eef2f5 51%, #e4eef5);
 }
 
 .label {
-    -fx-text-fill: #2c3e50;
+    -fx-text-fill: -ink;
+}
+
+.muted {
+    -fx-text-fill: -muted;
+}
+
+/* Общие элементы */
+.surface {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20px;
+    -fx-border-color: -line;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(30, 63, 90, 0.08), 28, 0, 0, 9);
+}
+
+.blue-panel {
+    -fx-background-color: linear-gradient(to bottom right, #183e5e, #1a4f76 64%, #2a6b9c);
+}
+
+.brand-name, .brand-light {
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
 
-.text-field, .password-field {
-    -fx-background-color: white;
-    -fx-background-radius: 8px;
-    -fx-border-color: #cbd5e0;
-    -fx-border-radius: 8px;
-    -fx-text-fill: #2c3e50;
-    -fx-prompt-text-fill: #64748b;
-    -fx-padding: 10px 12px;
+.brand-name {
+    -fx-text-fill: -heading;
 }
 
-.text-field:focused, .password-field:focused {
-    -fx-border-color: #2a6b9c;
-    -fx-border-width: 2px;
-    -fx-padding: 9px 11px;
+.brand-light {
+    -fx-text-fill: #f5faff;
+}
+
+.brand-mark {
+    -fx-pref-width: 37px;
+    -fx-pref-height: 37px;
+    -fx-background-color: #f0f8fa;
+    -fx-background-radius: 11px;
+    -fx-border-color: #d7e7ec;
+    -fx-border-radius: 11px;
+}
+
+.medical-arm {
+    -fx-fill: #2d9294;
+}
+
+.section-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -heading;
+}
+
+.field-label {
+    -fx-text-fill: -ink;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.text-field {
+    -fx-min-height: 47px;
+    -fx-padding: 10px 14px;
+    -fx-background-color: #f6f9fb;
+    -fx-background-radius: 10px;
+    -fx-border-color: #c7d6e4;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: #657a91;
+    -fx-highlight-fill: -blue;
+    -fx-highlight-text-fill: white;
+}
+
+.text-field:hover {
+    -fx-border-color: #8eafc9;
+}
+
+.text-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -blue;
+    -fx-effect: dropshadow(gaussian, rgba(55, 138, 200, 0.29), 11, 0, 0, 0);
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.76;
 }
 
 .button {
-    -fx-background-color: white;
-    -fx-background-radius: 8px;
-    -fx-border-color: #cbd5e0;
-    -fx-border-radius: 8px;
-    -fx-text-fill: #1a4f76;
+    -fx-min-height: 46px;
+    -fx-padding: 9px 20px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-padding: 9px 18px;
     -fx-cursor: hand;
 }
 
-.button:hover, .button:focused {
-    -fx-border-color: #2a6b9c;
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #357eaf, #245f8c);
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(35, 92, 136, 0.25), 13, 0, 0, 4);
 }
 
-.button:default {
-    -fx-background-color: #2a6b9c;
-    -fx-border-color: #2a6b9c;
-    -fx-text-fill: white;
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #3583b5, #22547f);
+    -fx-effect: dropshadow(gaussian, rgba(36, 93, 138, 0.38), 17, 0, 0, 6);
 }
 
-.button:default:hover, .button:default:focused {
+.primary-button:focused {
+    -fx-border-color: #a2d4f7;
+    -fx-effect: dropshadow(gaussian, rgba(58, 151, 213, 0.55), 14, 0, 0, 0);
+}
+
+.primary-button:pressed {
     -fx-background-color: #1a4f76;
+    -fx-effect: null;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.64;
+    -fx-effect: null;
+    -fx-cursor: default;
+}
+
+.secondary-button {
+    -fx-min-width: 110px;
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: -heading;
+    -fx-border-color: #cad8e5;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #eaf3fa;
+    -fx-border-color: #a0bcd2;
+}
+
+.secondary-button:focused {
+    -fx-border-color: -blue;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #e2eef7;
+}
+
+.feedback {
+    -fx-min-height: 25px;
+}
+
+.feedback .progress-indicator {
+    -fx-progress-color: -blue;
+}
+
+.feedback .feedback-message {
+    -fx-text-fill: -muted;
+    -fx-font-size: 13px;
+}
+
+.feedback.success .feedback-marker {
+    -fx-fill: #2d8278;
+}
+
+.feedback.success .feedback-message {
+    -fx-text-fill: #246960;
+}
+
+.feedback.error .feedback-marker {
+    -fx-fill: #ad4553;
+}
+
+.feedback.error .feedback-message {
+    -fx-text-fill: #963a49;
+}
+
+/* Вход */
+.login-page {
+    -fx-padding: 24px 28px;
+}
+
+.login-shell {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 25px;
+    -fx-border-color: #cddce7;
+    -fx-border-radius: 25px;
+    -fx-effect: dropshadow(gaussian, rgba(26, 57, 84, 0.19), 42, 0, 0, 16);
+}
+
+.login-cover {
+    -fx-padding: 30px 32px 32px;
+    -fx-background-color:
+        linear-gradient(to bottom right, #173e60, #1a4f76 59%, #2a6b9c),
+        radial-gradient(center 36% 43%, radius 70%, rgba(114, 184, 221, 0.26), transparent);
+    -fx-background-radius: 24px 0 0 24px;
+}
+
+.cover-title {
+    -fx-font-size: 31px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f6fbff;
+    -fx-line-spacing: 2px;
+}
+
+.orbit-aura {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(170, 224, 252, 0.34), transparent);
+}
+
+.orbit-inner, .orbit-outer {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(205, 238, 255, 0.37);
+    -fx-stroke-width: 1px;
+}
+
+.orbit-outer {
+    -fx-stroke: rgba(194, 225, 247, 0.54);
+    -fx-stroke-width: 1.4px;
+    -fx-stroke-line-cap: round;
+}
+
+.orbit-satellite {
+    -fx-fill: #b4f1e8;
+    -fx-effect: dropshadow(gaussian, #98dbed, 11, 0.2, 0, 0);
+}
+
+.orbit-satellite-alt {
+    -fx-fill: #b5ddfb;
+}
+
+.orbit-medal {
+    -fx-pref-width: 102px;
+    -fx-pref-height: 102px;
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #d7eaf7);
+    -fx-background-radius: 27px;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1.25px;
+    -fx-border-radius: 27px;
+    -fx-effect: dropshadow(gaussian, rgba(5, 39, 66, 0.49), 28, 0, 0, 11);
+}
+
+.orbit-medal .medical-arm {
+    -fx-fill: linear-gradient(to bottom right, #397fa9, #1a4f76);
+}
+
+.login-form {
+    -fx-padding: 30px 52px;
+}
+
+.login-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -heading;
+}
+
+.heading-accent {
+    -fx-pref-height: 4px;
+    -fx-max-height: 4px;
+    -fx-max-width: 44px;
+    -fx-background-color: linear-gradient(to right, #2a6b9c, #79afcc);
+    -fx-background-radius: 3px;
+}
+
+/* Рабочее место регистратора */
+.top-bar {
+    -fx-padding: 14px 34px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d8e3ec;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.account {
+    -fx-padding: 6px 12px 6px 6px;
+    -fx-background-color: #f5f8fb;
+    -fx-background-radius: 15px;
+    -fx-border-color: #d9e6ef;
+    -fx-border-radius: 15px;
+}
+
+.avatar {
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+}
+
+.account-avatar {
+    -fx-pref-width: 38px;
+    -fx-pref-height: 38px;
+    -fx-background-color: linear-gradient(to bottom right, #e8f3fb, #d4e5f1);
+}
+
+.account-avatar .avatar-letters {
+    -fx-font-weight: bold;
+    -fx-text-fill: -heading;
+}
+
+.account-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.account-login {
+    -fx-font-size: 12px;
+}
+
+.workspace-body {
+    -fx-padding: 29px 34px 28px;
+}
+
+.workspace-banner {
+    -fx-padding: 32px 32px;
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(26, 62, 93, 0.22), 25, 0, 0, 8);
+}
+
+.workspace-title {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.banner-mark {
+    -fx-min-width: 72px;
+    -fx-pref-width: 72px;
+    -fx-pref-height: 72px;
+    -fx-background-color: rgba(224, 244, 255, 0.10);
+    -fx-background-radius: 18px;
+    -fx-border-color: rgba(216, 238, 255, 0.28);
+    -fx-border-radius: 18px;
+}
+
+.banner-mark .medical-arm {
+    -fx-fill: #d6ecfa;
+}
+
+.search-card {
+    -fx-padding: 25px 31px 19px;
+}
+
+.search-symbol {
+    -fx-min-width: 46px;
+    -fx-pref-height: 46px;
+    -fx-background-color: #eaf3fa;
+    -fx-background-radius: 13px;
+    -fx-border-color: #dbe9f4;
+    -fx-border-radius: 13px;
+}
+
+.search-stroke {
+    -fx-fill: transparent;
+    -fx-stroke: #286391;
+    -fx-stroke-width: 1.9px;
+    -fx-stroke-line-cap: round;
+}
+
+/* Карточка пациента */
+.patient-banner {
+    -fx-padding: 25px 31px;
+}
+
+.patient-avatar {
+    -fx-pref-width: 63px;
+    -fx-pref-height: 63px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-background-color: linear-gradient(to bottom right, #edf7fc, #c9e0f0);
+    -fx-border-color: rgba(255, 255, 255, 0.80);
+    -fx-effect: dropshadow(gaussian, rgba(7, 28, 48, 0.32), 16, 0, 0, 4);
+}
+
+.patient-avatar .avatar-letters {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -heading;
+}
+
+.patient-caption {
+    -fx-font-size: 13px;
+    -fx-text-fill: #d2e9fa;
+    -fx-font-weight: bold;
+}
+
+.patient-title {
+    -fx-font-size: 31px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.light-button {
+    -fx-min-height: 38px;
+    -fx-padding: 6px 15px;
+    -fx-background-color: rgba(220, 240, 254, 0.11);
+    -fx-border-color: rgba(230, 246, 255, 0.62);
+    -fx-text-fill: #ffffff;
+}
+
+.light-button:hover {
+    -fx-background-color: rgba(220, 240, 254, 0.25);
+    -fx-border-color: #ebf8ff;
+}
+
+.light-button:focused {
+    -fx-border-color: #ffffff;
+}
+
+.light-button:pressed {
+    -fx-background-color: rgba(220, 240, 254, 0.30);
+}
+
+.patient-scroll, .patient-scroll > .viewport, .patient-scroll > .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.patient-scroll {
+    -fx-padding: 0;
+}
+
+.patient-scroll .scroll-bar:vertical {
+    -fx-pref-width: 12px;
+    -fx-padding: 4px 3px 4px 2px;
+    -fx-background-color: transparent;
+}
+
+.patient-scroll .scroll-bar .thumb {
+    -fx-background-color: #a2bed4;
+    -fx-background-radius: 8px;
+}
+
+.patient-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #779fbd;
+}
+
+.patient-scroll .scroll-bar .increment-button, .patient-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+}
+
+.patient-scroll .scroll-bar .increment-arrow, .patient-scroll .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+.patient-content {
+    -fx-padding: 23px 30px 29px;
+}
+
+.patient-facts {
+    -fx-padding: 16px 0;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+}
+
+.patient-fact {
+    -fx-padding: 0 19px;
+    -fx-pref-width: 230px;
+    -fx-border-color: -line;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.patient-fact.last-fact {
+    -fx-border-width: 0;
+}
+
+.fact-caption {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.fact-value {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.visit-count {
+    -fx-alignment: center;
+    -fx-min-width: 28px;
+    -fx-min-height: 27px;
+    -fx-padding: 3px 7px;
+    -fx-background-color: #e2eff8;
+    -fx-background-radius: 8px;
+    -fx-text-fill: -heading;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.visit-card {
+    -fx-padding: 14px 16px;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 13px;
+    -fx-border-color: -line;
+    -fx-border-radius: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(31, 65, 91, 0.06), 11, 0, 0, 3);
+}
+
+.visit-card:hover {
+    -fx-border-color: #a8c3d9;
+    -fx-effect: dropshadow(gaussian, rgba(27, 69, 105, 0.13), 16, 0, 0, 4);
+}
+
+.visit-schedule {
+    -fx-min-width: 142px;
+    -fx-pref-width: 142px;
+    -fx-padding: 9px 13px;
+    -fx-background-color: #eef5fa;
+    -fx-background-radius: 9px;
+}
+
+.visit-date {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -heading;
+}
+
+.visit-time, .visit-speciality {
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+}
+
+.visit-doctor {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.visit-status {
+    -fx-padding: 6px 10px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.status-active {
+    -fx-text-fill: #225b87;
+    -fx-background-color: #e9f3fc;
+    -fx-border-color: #cfe3f4;
+}
+
+.status-completed {
+    -fx-text-fill: #256c62;
+    -fx-background-color: #e6f4f0;
+    -fx-border-color: #d3eae4;
+}
+
+.status-cancelled {
+    -fx-text-fill: #865161;
+    -fx-background-color: #f7eef1;
+    -fx-border-color: #f0dfe6;
+}
+
+.status-unknown {
+    -fx-text-fill: -muted;
+    -fx-background-color: #edf2f6;
+    -fx-border-color: -line;
+}
+
+.empty-visits {
+    -fx-padding: 27px 20px;
+    -fx-background-color: #f9fbfd;
+    -fx-background-radius: 13px;
+    -fx-border-color: -line;
+    -fx-border-radius: 13px;
 }
